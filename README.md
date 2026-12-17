@@ -1,36 +1,45 @@
-## Desenvolvedor
-**Nome:** Guilherme Stark
+# Shortest Completing Word (LeetCode 748) em C
 
-**Turma:** M1
+Solução em C para o problema [748. Shortest Completing Word](https://leetcode.com/problems/shortest-completing-word/) do LeetCode. Trabalho acadêmico da UFPel.
 
-# Shortest Completing Word
-
-Este projeto é uma solução em C para o problema "Shortest Completing Word" do LeetCode. O objetivo é encontrar a palavra mais curta que contenha todas as letras da placa de licença fornecida.
+O problema: dada uma placa (`licensePlate`) e uma lista de palavras, encontrar a palavra mais curta que contenha todas as letras da placa, respeitando as repetições e ignorando números, espaços e diferença entre maiúsculas e minúsculas.
 
 ## Como funciona
 
-A função `shortestCompletingWord` recebe a placa de licença, um array de palavras e o número de palavras no array como entrada. Ela percorre as palavras para encontrar a palavra mais curta que seja completa em relação à placa de licença. Uma palavra é considerada completa se contiver todas as letras da placa de licença, levando em conta a repetição de letras.
+1. Conta quantas vezes cada letra aparece na placa, usando um vetor de 26 posições (uma para cada letra).
+2. Para cada palavra, faz a mesma contagem.
+3. A palavra é "completa" se tiver, para cada letra, pelo menos a quantidade que a placa exige.
+4. Entre as palavras completas, guarda a mais curta. Em caso de empate, fica a primeira encontrada.
 
-## Testes bem-sucedidos
+Como cada palavra é percorrida uma vez e a comparação usa um vetor de tamanho fixo, o custo é proporcional ao total de letras das palavras.
 
-Aqui estão três casos de teste que foram testados com sucesso:
+## Como compilar e executar
 
-1. **Placa de licença**: "1s3 PSt", **Palavras**: {"step", "steps", "stripe", "stepple"}, **Saída esperada**: "steps".
+```bash
+make        # compila com gcc -Wall -Wextra
+make run    # compila e executa
+make clean  # remove os arquivos gerados
+```
 
-2. **Placa de licença**: "1s3 456", **Palavras**: {"looks", "pest", "stew", "show"}, **Saída esperada**: "pest".
+O código fica em `src/shortest_completing_word.c`.
 
-3. **Placa de licença**: "aBc 12c", **Palavras**: {"abccdef", "caaacab", "", "cbca", "def", "abcdef"}, **Saída esperada**: "cbca".
+## Casos de teste
 
-## Funcionalidades e limitações
+| Placa | Palavras | Resultado esperado |
+| --- | --- | --- |
+| `"1s3 PSt"` | step, steps, stripe, stepple | `steps` |
+| `"1s3 456"` | looks, pest, stew, show | `pest` |
+| `"aBc 12c"` | abccdef, caaacab, cbca, def, abcdef | `cbca` |
 
-O código implementado neste projeto funciona corretamente para encontrar a palavra mais curta que completa a placa de licença, considerando a repetição de letras. Ele trata letras maiúsculas e minúsculas corretamente.
+## Verificação de memória
 
-No entanto, vale ressaltar que o código não lida com a verificação de entrada inválida, como placa de licença vazia ou palavras ausentes no array.
+O programa foi executado com o [Dr. Memory](https://drmemory.org/) para verificar erros e vazamentos de memória. Os relatórios estão na pasta `testes-memoria/`.
 
-Além disso, é importante mencionar que a solução assume que as palavras contêm apenas letras do alfabeto.
+## Limitações
 
-## Conclusão
+- Não valida entradas inválidas, como placa vazia ou lista de palavras vazia.
+- Considera apenas letras de A a Z; outros caracteres são ignorados.
 
-Este projeto fornece uma solução funcional para o problema "Shortest Completing Word" do LeetCode. Ele encontra a palavra mais curta que contém todas as letras da placa de licença, considerando a repetição de letras.
+## Autor
 
-Os testes realizados no Dr.Memory estão disponíveis para verificação neste repositório. 
+Guilherme Stark ([@GuiStark21](https://github.com/GuiStark21))
