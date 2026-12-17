@@ -33,7 +33,7 @@ O código fica em `src/shortest_completing_word.c`.
 
 ## Verificação de memória
 
-O programa foi executado com o [Dr. Memory](https://drmemory.org/) para verificar erros e vazamentos de memória. Os relatórios estão na pasta `testes-memoria/`.
+O programa foi executado com o [Dr. Memory](https://drmemory.org/) durante o desenvolvimento, para verificar erros e vazamentos de memória.
 
 ## Limitações
 
