@@ -1,6 +1,5 @@
-// Guilherme Stark
-// M1
-// Feito em casa
+// LeetCode 748 - Shortest Completing Word
+// Autor: Guilherme Stark
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -32,7 +31,7 @@ char *shortestCompletingWord( char *licensePlate, char **words, int wordsSize ) 
             char c = words[ i ][ j ];
             if ( c >= 'a' && c <= 'z' ) {
                 wordLetters[ c - 'a' ]++;
-            } else {
+            } else if ( c >= 'A' && c <= 'Z' ) {
                 wordLetters[ c - 'A' ]++;
             }
         }
